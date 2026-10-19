@@ -1,4 +1,44 @@
 # Crypto Daily Update
+
+## [CLARITY法案通过：为何ETH能成为最大赢家](https://www.youtube.com/watch?v=VFaUO9DrCSI）
+
+1. What it Means Contextually: Tier 1 vs. Tier 2 Assets
+The video focuses heavily on how the newly proposed US CLARITY Act (Digital Asset Market Clarity Act) creates a massive split in how cryptocurrencies are legally classified and valued 
+01:34
+Opens in a new window. The hosts separate assets into two distinct valuation categories:
+
+"Tier 1" (Tier 1 Assets / 货品与基础资产): Highly decentralized digital commodities that don't rely on a central body. Their valuation has no ceiling because they carry a "monetary premium" (like Bitcoin and Gold) 
+07:54
+Opens in a new window, 
+11:06
+Opens in a new window.
+
+"Tier 2" (Tier 2 Assets / 证券与现金流资产): Assets whose valuation relies strictly on cash flow, revenue multipliers, and ecosystem developer efforts (like stocks). These have a distinct valuation ceiling 
+08:17
+Opens in a new window, 
+11:18
+Opens in a new window.
+
+2. Why ETH Wins according to the Video
+The video argues that the CLARITY Act outlines a strict 5-part decentralization test 
+05:19
+Opens in a new window.
+
+While competitors like Solana (SOL), BNB, XRP, and Sui fail the test due to foundation centralizations or coin distribution rules (relegating them to Tier 2 cash-flow assets), Ethereum (ETH) perfectly passes all five 
+06:52
+Opens in a new window, 
+07:20
+Opens in a new window.
+
+Consequently, Ethereum breaks away from its competitors and legally slides right into the Tier 1 asset category alongside Bitcoin 
+42:43
+Opens in a new window. It becomes the only regulated, programmable asset capable of capturing massive institutional wealth shifting away from traditional sovereign bonds, real estate, and gold 
+15:34
+Opens in a new window, 
+43:02
+Opens in a new window.
+
+
 ## 05/09/25 
 
 - [Meta in talks to deploy stablecoins](https://fortune.com/crypto/2025/05/08/meta-stablecoins-exploration-usdc-circle-diem-libra/?utm_source=tldrcrypto)
