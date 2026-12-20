@@ -1,0 +1,16 @@
+flowchart TD
+    cur["Current frames + action history"] --> enc1["Encoder"]
+    goalimg["Goal image"] --> enc2["Encoder"]
+    enc1 --> znow["z_now"]
+    enc2 --> zgoal["z_goal"]
+
+    znow --> intent["intent = z_goal - z_now (goal_displacement mode; waypoint mode divides by steps remaining)"]
+    zgoal --> intent
+
+    intent --> actor["Intent Actor: action = mean(z, intent, prev action emb)"]
+    znow --> actor
+    actor --> act["Action a_t (appended to plan)"]
+    act --> roll["Predictor rolls latent forward one step"]
+    roll -->|"new z_now, repeat for horizon steps"| intent
+
+    act --> plan["Plan = stack of actions (zero candidate search, no CEM/MPPI)"]

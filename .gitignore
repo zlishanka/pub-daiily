@@ -133,3 +133,8 @@ cdk.out
 a.out
 *.o
 *.dSYM
+
+# Local tool state (Obsidian, Claude Code, Claudian)
+.obsidian/
+.claude/
+.claudian/

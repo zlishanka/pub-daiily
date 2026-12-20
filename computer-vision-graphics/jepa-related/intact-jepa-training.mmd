@@ -1,0 +1,21 @@
+flowchart TD
+    frames["RGB frames o_1..o_T"] --> enc["Encoder (ViT + projector)"]
+    acts["Actions a_1..a_T"] --> aenc["Action Encoder"]
+    prev["Previous actions"] --> aenc
+
+    enc -->|"latents z_1..z_T"| pred["Predictor: (z_t, a_t) to z_hat_t+1"]
+    aenc -->|"act_emb"| pred
+
+    pred --> lf["L_forward = MSE(z_hat_t+1, z_t+1)"]
+    enc -->|"targets z_t+1 (not detached, no EMA)"| lf
+
+    enc --> sig["L_SIGReg: anti-collapse regularizer on latent distribution"]
+
+    enc --> intent["Intent: z_t+1 - z_t (local) or z_goal - z_t (goal)"]
+    intent --> actor["Intent Actor: (z, intent, prev action emb) to mean, sigma"]
+    aenc -->|"prev action emb"| actor
+    actor --> li["L_intent = Gaussian NLL(true action | mean, sigma)"]
+
+    lf --> total["Total = 1.0 L_forward + 0.02 L_SIGReg + L_intent (end-to-end gradients)"]
+    sig --> total
+    li --> total
