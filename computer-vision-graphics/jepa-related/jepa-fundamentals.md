@@ -7,9 +7,15 @@ A short summary of the Joint-Embedding Predictive Architecture (JEPA), why it ma
 JEPA predicts in **latent space** instead of pixel space. An encoder maps an observation to an embedding. A predictor forecasts the embedding of a related observation (a masked region, a future frame, or the state after an action) from a context. The loss compares predicted and actual **embeddings**. Nothing is reconstructed at the pixel level.
 
 ```
-x (context) --> Encoder --> z_x --+
-                                  +--> Predictor --> z_y_hat --(loss)-- z_y <-- Encoder <-- y (target)
-conditioning (mask position, action, ...) --+
+x (context) --> Encoder --> z_x ----+
+                                     |
+conditioning (mask, action, ...) ----+--> Predictor --> z_y_hat --+
+                                                                  |
+                                                                  v
+                                                                 LOSS
+                                                                  ^
+                                                                  |
+y (target) ---> Encoder ---------------------------> z_y ---------+
 ```
 
 ## Main parts
