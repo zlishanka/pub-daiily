@@ -48,6 +48,11 @@
 - **75 composable templates**: across nine surfaces — magazine articles, keynote decks, résumés, posters, social cards, web prototypes, data reports, and video scripts
 - **Design discipline built in**: live streaming render (interruptible), sandboxed iframe preview against XSS, and enforced CJK-first fonts, 8px grids, and WCAG contrast to avoid AI visual mediocrity
 
+[diagram-design](https://github.com/cathrynlavery/diagram-design)
+- **Publication-quality diagrams from a prompt**: agent skill covering 54 diagram types (architecture, sequence, quadrant, timeline), each drawn as one self-contained HTML + SVG file with no build step, exportable to PNG/SVG
+- **Matches your brand**: point it at your website and it pulls the palette and fonts, checks WCAG AA contrast, and applies them to every later diagram; named profiles keep multiple clients separate
+- **For publishing, not living docs**: redraws existing Mermaid, draw.io, Excalidraw, and PlantUML files, but the output has no diffable text source, so the author still recommends Mermaid for docs that change often in Git
+
 
 ## Agents
 
@@ -94,6 +99,23 @@
 - **Autonomous development loop**: runs repeatedly until all PRD items are done, spawning a fresh AI instance (Amp or Claude Code) each cycle to tackle a single user story and commit progress to git
 - **Memory across context windows**: persists knowledge through git history, a `progress.txt` of learnings, and a `prd.json` status tracker — so it handles complex features without relying on one long session
 - **Structured workflow with quality gates**: converts a markdown PRD into JSON, then automates implementation with typecheck, test, and CI feedback loops so quality compounds rather than degrades across iterations
+
+[rea](https://github.com/morluto/rea)
+- **Reverse engineering for coding agents**: ask how a feature in an app, game, or website works, and the agent inspects it locally through MCP or a CLI, explains it, and can rebuild a version for your project
+- **Broad target coverage**: native binaries, JavaScript/Electron apps, websites, .NET, Android, firmware, and recorded network activity, using Hopper, Ghidra, IDA, or Kuna for native decompilation and Frida or GDB for running programs
+- **Evidence-backed answers**: returns the functions, module relationships, or network requests behind each finding, plus the limits of what it examined; intended only for software you own or are authorized to analyze
+
+[paperclip](https://github.com/paperclipai/paperclip)
+- **Runs a team of agents like a company**: open-source Node.js server and React UI with org charts, roles, and delegation, so you set business goals and track the work from one task-manager-style dashboard
+- **Bring your own agents**: mixes Claude Code, Codex, Cursor, Gemini CLI, OpenClaw, and others in one org; "heartbeats" wake them for assigned work, follow-ups, or schedules
+- **Governance and cost control**: approval stages, scoped permissions, and budgets per company, agent, or project that pause work at the limit, with run history kept for auditing
+
+[claude-mem](https://github.com/thedotmack/claude-mem)
+- **Automatic memory across sessions**: hooks pass each tool call to a second "observer" agent that writes short notes and a session summary, so the next session starts with a compact index of past work
+- **Token-efficient recall**: three-step MCP search (index → timeline → full details) means the agent only pays for the records it opens, at ~50-100 tokens per index row versus ~500-1,000 per full record
+- **Local-first, many agents**: stores memory in SQLite under `~/.claude-mem` and works with Claude Code, Codex, Cursor, OpenCode, and more; cloud sync is opt-in, but anonymous usage analytics are on by default
+
+ 
 
 ## Tools
 
